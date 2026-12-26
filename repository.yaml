@@ -1,0 +1,4 @@
+# https://contributors.home-assistant.io/apps/guides/repository/#create-the-repository
+name: Webhook Relay Home Assistant Apps
+url: https://github.com/webhookrelay/home-assistant
+maintainer: Webhook Relay <support@webhookrelay.com>

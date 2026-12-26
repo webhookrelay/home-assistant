@@ -1,0 +1,86 @@
+configuration:
+  key:
+    name: Access Token Key
+    description: Token key generated at https://my.webhookrelay.com/tokens.
+  secret:
+    name: Access Token Secret
+    description: Token secret paired with your access token key.
+  region:
+    name: Tunnel Region
+    description: Regional tunnel server closest to your Home Assistant instance (eu, us-west, au, or sg).
+  log_level:
+    name: Log Level
+    description: Logging verbosity for the Webhook Relay daemon.
+  tunnels_enabled:
+    name: Enable Remote Access Tunnels
+    description: Open bidirectional reverse tunnels for remote browser and mobile app access.
+  forwarding_enabled:
+    name: Enable Webhook Forwarding
+    description: Forward one-way webhooks (IFTTT, Zapier, GitHub, etc.) without exposing Home Assistant directly.
+  websocket_transport:
+    name: Use WebSocket Transport
+    description: Tunnel webhook forwarding over WebSockets instead of gRPC (useful behind restrictive firewalls).
+  insecure:
+    name: Allow Insecure Local Destinations
+    description: Skip TLS certificate verification when forwarding to local self-signed HTTPS endpoints.
+  forwarding:
+    name: Webhook Forwarding Rules
+    description: Buckets and local destinations for one-way webhook forwarding.
+    fields:
+      bucket:
+        name: Bucket
+        description: Webhook Relay bucket name or ID (created automatically if it does not exist).
+      destination:
+        name: Destination URL
+        description: Local URL to forward webhooks to (for example http://127.0.0.1:8123).
+  tunnels:
+    name: Tunnels
+    description: Bidirectional tunnel definitions for remote access.
+    fields:
+      name:
+        name: Tunnel Name
+        description: Unique name for this tunnel in your Webhook Relay account.
+      protocol:
+        name: Protocol
+        description: Tunnel crypto mode — https (managed TLS), tls (end-to-end TLS pass-through), or http.
+      destination:
+        name: Destination URL
+        description: Local service URL (for example http://127.0.0.1:8123 or https://127.0.0.1:8123).
+      subdomain:
+        name: Subdomain
+        description: Optional custom subdomain on webrelay.io (leave blank for an auto-assigned host).
+      domain:
+        name: Custom Domain
+        description: Optional custom or DuckDNS domain (for example myhome.duckdns.org).
+      provider:
+        name: DNS / TLS Provider
+        description: Optional automatic DNS & Let's Encrypt provider (duckdns or cloudflare).
+      key_file:
+        name: TLS Key File
+        description: Optional path to a custom TLS private key (for example /ssl/privkey.pem).
+      cert_file:
+        name: TLS Certificate File
+        description: Optional path to a custom TLS certificate (for example /ssl/fullchain.pem).
+      auto_gen:
+        name: Auto-generate Self-signed Certificate
+        description: Generate a self-signed certificate if key_file and cert_file do not exist.
+  duck_dns:
+    name: DuckDNS Settings
+    description: Optional DuckDNS credentials for automatic DNS updates and Let's Encrypt certificates.
+    fields:
+      token:
+        name: DuckDNS Token
+        description: Your DuckDNS API token from https://www.duckdns.org.
+      accept_terms:
+        name: Accept Let's Encrypt Terms of Service
+        description: Required to automatically obtain Let's Encrypt certificates via DuckDNS.
+  cloudflare:
+    name: Cloudflare Settings
+    description: Optional Cloudflare credentials for custom domain DNS and Let's Encrypt certificates.
+    fields:
+      email:
+        name: Cloudflare Account Email
+        description: Email address associated with your Cloudflare account.
+      api_key:
+        name: Cloudflare API Key
+        description: Cloudflare Global API Key for DNS record management and ACME DNS-01 challenges.

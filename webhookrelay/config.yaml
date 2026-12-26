@@ -1,0 +1,70 @@
+# https://contributors.home-assistant.io/apps/reference/configuration/
+name: Webhook Relay
+version: "3.0.0"
+slug: webhookrelay
+description: Secure remote access and webhook forwarding without a public IP or port forwarding.
+url: https://webhookrelay.com/docs/tutorials/edge/home-assistant/
+arch:
+  - aarch64
+  - amd64
+init: false
+ingress: true
+ingress_port: 0
+panel_icon: mdi:webhook
+panel_title: Webhook Relay
+hassio_api: true
+host_network: true
+map:
+  - type: ssl
+    read_only: false
+image: ghcr.io/webhookrelay/home-assistant
+options:
+  key: ""
+  secret: ""
+  region: eu
+  log_level: info
+  tunnels_enabled: false
+  forwarding_enabled: false
+  websocket_transport: false
+  insecure: false
+  forwarding:
+    - bucket: ha
+      destination: http://127.0.0.1:8123
+  tunnels:
+    - name: home-assistant
+      destination: http://127.0.0.1:8123
+      protocol: https
+  duck_dns:
+    token: ""
+    accept_terms: false
+  cloudflare:
+    email: ""
+    api_key: ""
+schema:
+  key: str
+  secret: password
+  region: list(eu|us-west|au|sg)?
+  log_level: list(debug|info|warning|error)?
+  tunnels_enabled: bool
+  forwarding_enabled: bool
+  websocket_transport: bool?
+  insecure: bool?
+  forwarding:
+    - bucket: str
+      destination: url
+  tunnels:
+    - name: str
+      protocol: list(tls|https|http)
+      destination: url
+      subdomain: str?
+      domain: str?
+      provider: list(duckdns|cloudflare)?
+      key_file: str?
+      cert_file: str?
+      auto_gen: bool?
+  duck_dns:
+    token: password?
+    accept_terms: bool
+  cloudflare:
+    email: str?
+    api_key: password?
